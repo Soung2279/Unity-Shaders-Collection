@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ParticlePrefabScanResult
   m_EditorClassIdentifier: 
   prefabPaths:
-  - Assets/GameAsset/Effect/Custom/eft_arrow_big_attack.prefab
+  - Assets/GameAsset/Effect/Custom/eft_arrow_Enhanced_attack.prefab
+  - Assets/GameAsset/Effect/Custom/eft_arrow_Enhanced_attack_big.prefab
   - Assets/GameAsset/Effect/Custom/eft_Assassin_Bullet_big.prefab
   - Assets/GameAsset/Effect/Custom/eft_Buff_Posion.prefab
   - Assets/GameAsset/Effect/Custom/eft_weapon_arrow_jianyuzhinu_a.prefab
@@ -29,8 +30,11 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Common/eft_item_wing_speedstatus_burst.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_monster_skill_04_Particle.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_monster_skill_chongci.prefab
+  - Assets/GameAsset/Effect/Particle/Common/eft_npc_daocaoren_hitbuff.prefab
+  - Assets/GameAsset/Effect/Particle/Common/eft_npc_daocaoren_ring.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_npc_shandianLong_01.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_npc_shandianLong_02.prefab
+  - Assets/GameAsset/Effect/Particle/Common/eft_npc_shandianLong_Elite.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_player_run_smoke.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_player_teleport.prefab
   - Assets/GameAsset/Effect/Particle/Common/eft_staff_weapon_trigger_Electric.prefab
@@ -49,16 +53,49 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_21boss_atk_02_P.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_21boss_skill.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_21boss_skill_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_25_atk_big.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_38_aboss_atk_01_P.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_38_aboss_skill_01.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_38_bboss_atk_01_P.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_38_bboss_skill_01.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_34_skill_01.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_45_bullet_big.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_45_heal.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_45_smallburst.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_47_skill_1.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_48_skill_1.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_48_skill_2.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_48_skill_buff.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_53_bullet.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_53_chain.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_53_chain_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_53_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_54_bullet.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_54_fallhit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_54_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_boss_55_ball.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type1.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type2.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type3.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type4.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type5.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type6.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type7.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type8.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type9.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type10.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type11.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type12.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_deadshow_type13.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_1_Burst.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_1_Hit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_1_Wave.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_2_Burst.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_2_Hit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_2_Wave.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_3_Burst.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_3_Hit.prefab
+  - Assets/GameAsset/Effect/Particle/Monster/eft_monster_shuijin_3_Wave.prefab
   - Assets/GameAsset/Effect/Particle/Monster/eft_shirenhua_zidan_02_P.prefab
   - Assets/GameAsset/Effect/Particle/Player/AnYing/eft_player_AnYing_hit.prefab
   - Assets/GameAsset/Effect/Particle/Player/AoBing/eft_player_aobing_Skill_1.prefab
@@ -103,11 +140,13 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Skill/AnYingJian/eft_hit_arrow_P_Anim.prefab
   - Assets/GameAsset/Effect/Particle/Skill/AnYingJian/eft_hit_big_arrow_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/AoShuJiaoTu/eft_fire_01_01_P.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/AoShuJiaoTu/eft_fire_01_Big_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/AoShuJiaoTu/eft_fire_01_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/AoShuJiaoTu/eft_fire_03_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/BaoPoGaoShou/eft_blow_common_a_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/BaoPoGaoShou/eft_blow_common_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/CiKe/eft_skill_CiKe_boom.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/DaDunBing/eft_skill_dadunbing_hit.prefab
   - Assets/GameAsset/Effect/Particle/Skill/DianCiHuoHua/eft_skill_DCHH_chain.prefab
   - Assets/GameAsset/Effect/Particle/Skill/DianCiHuoHua/eft_skill_DCHH_chain_Enhanced.prefab
   - Assets/GameAsset/Effect/Particle/Skill/DianCiHuoHua/eft_skill_DCHH_hit.prefab
@@ -123,10 +162,14 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Skill/FuJiDiCi/eft_skill_zd_fujidici_b_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/FuJiDiCi/eft_skill_zd_fujidici_c_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HeiDong/eft_skill_HeiDong.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/HeiDong/eft_skill_HeiDong_Loop.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan_02_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan_02_P_sheet.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan_big.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan_big_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan_big_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_skill_zd_huanyuexingdan_big_hit_Anim.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuanYueXingDan/eft_staff_zd_hyxd_thunderchain.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuiMieXuanFeng/eft_skill_zd_huimiexuanfeng_01_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuiMieXuanFeng/eft_skill_zd_huimiexuanfeng_02_P.prefab
@@ -134,7 +177,8 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Skill/HuoJingLing/eft_skill_zd_huojingling_01_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuoJingLing/eft_skill_zd_huojingling_02_P.prefab
   - Assets/GameAsset/Effect/Particle/Skill/HuoJingLing/eft_skill_zd_huojingling_a_P.prefab
-  - Assets/GameAsset/Effect/Particle/Skill/InGameBingBao/eft_InGameSkill_bingbao_Boom.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/InGameBingBao/eft_InGameSkill_bingbao_Boom_aoe.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/InGameBingBao/eft_InGameSkill_bingbao_Boom_solo.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameBingBao/eft_InGameSkill_bingbao_bullet.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameBingBao/eft_InGameSkill_bingbao_Fog.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameBingBao/eft_InGameSkill_bingbao_IceFall.prefab
@@ -143,19 +187,23 @@ MonoBehaviour:
     backup.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameDuBao/eft_staff_SanSheGong_Boom_Anim.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameDuBao/eft_staff_SanSheGong_PosionFog.prefab
-  - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_Boom.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_Boom_aoe.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_Boom_solo.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_Chain.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_ChainHit.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_ChainLineRender.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_hitBuff.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_Thunder.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameLeiJi/eft_InGameSkill_leiji_Thunder_Enhanced.prefab
-  - Assets/GameAsset/Effect/Particle/Skill/InGameZhuoShao/eft_InGameSkill_zhuoshao_Boom.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/InGameZhuoShao/eft_InGameSkill_zhuoshao_Boom_aoe.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/InGameZhuoShao/eft_InGameSkill_zhuoshao_Boom_solo.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameZhuoShao/eft_InGameSkill_zhuoshao_Ground.prefab
   - Assets/GameAsset/Effect/Particle/Skill/InGameZhuoShao/eft_InGameSkill_zhuoshao_hitbuff.prefab
   - Assets/GameAsset/Effect/Particle/Skill/JianSu/eft_skill_JianSu_Buff.prefab
   - Assets/GameAsset/Effect/Particle/Skill/JianSu/eft_skill_JianSu_Halo.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/JianSu/eft_skill_JianSu_Ice.prefab
   - Assets/GameAsset/Effect/Particle/Skill/JingLingWang/eft_skill_JLW_fire.prefab
+  - Assets/GameAsset/Effect/Particle/Skill/JingLingWang/eft_skill_JLW_fire_special.prefab
   - Assets/GameAsset/Effect/Particle/Skill/JingLingWang/eft_skill_JLW_fire_Super.prefab
   - Assets/GameAsset/Effect/Particle/Skill/JingLingWang/eft_skill_JLW_hit.prefab
   - Assets/GameAsset/Effect/Particle/Skill/JuKouShaYu/eft_skill_zd_jinjituci_01_P.prefab
@@ -289,6 +337,7 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Weapon/JianYuZhiNu/eft_hit_bow_ice_P_Anim.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JianYuZhiNu/eft_hit_bow_poison_P.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JianYuZhiNu/eft_hit_bow_poison_P_Anim.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/JianYuZhiNu/eft_weapon_arrow_jianyuzhinu_b_FrontBird.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JiFengZhiGong/eft_staff_jfzg_a_bullet.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JiFengZhiGong/eft_staff_jfzg_a_hit.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JiFengZhiGong/eft_staff_jfzg_a_hit_skill.prefab
@@ -305,6 +354,11 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Weapon/JiFengZhiGong/eft_staff_jfzg_hit.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JiFengZhiGong/eft_staff_jfzg_hit_skill.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/JiFengZhiGong/eft_staff_jfzg_thunderchain.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/LianSheGong/eft_weapon_baoshe_fall.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/LianSheGong/eft_weapon_baoshe_fall_left.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/LianSheGong/eft_weapon_baoshe_fall_mid.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/LianSheGong/eft_weapon_baoshe_fall_right.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/LianSheGong/eft_weapon_baoshe_skillhit.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/LiuXingLuo/eft_staff_lxl_03_Du.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/LiuXingLuo/eft_staff_lxl_03_DuHit.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/LiuXingLuo/eft_staff_lxl_03_DuHit_Anim.prefab
@@ -533,6 +587,47 @@ MonoBehaviour:
   - Assets/GameAsset/Effect/Particle/Weapon/YongFaDaGong/eft_staff_yfdg_skill_cloud_Enhanced.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/YongFaDaGong/eft_staff_yfdg_skillhit_01.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/YongFaDaGong/eft_staff_yfdg_skillhit_01_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_aoeArrow_Bullet.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_aoeArrow_Bullet_En.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_aoeArrow_Fall.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_aoeArrow_FallHit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_aoeArrow_Ground.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_soloArrow_Bullet.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_soloArrow_Bullet_En.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Arrow/eft_weapon_lianshegong_soloArrow_Hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_aoe_ball.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_aoe_ball_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_aoe_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_aoe_laser.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_aoe_laser_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_aimbuff.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_ball.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_ball_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_Enhanced_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_laser.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_laser_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Faqi/eft_zb_faqi_solo_laser_Enhanced_Big.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_aoe_bullet.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_aoe_bullet_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_aoe_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_aoe_hit_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_solo_income.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_solo_income_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_solo_slash.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_solo_slash_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_solo_slash_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Spear/eft_zb_spear_solo_slash_hit_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_aoe_atk.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_aoe_atk_Enhanced.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_aoe_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_aoe_wavehit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_solo_atk_01.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_solo_atk_02.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_solo_atk_03.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_solo_bullet.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_solo_Enhanced_hit.prefab
+  - Assets/GameAsset/Effect/Particle/Weapon/ZB-Sword/eft_zb_sword_solo_hit.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/ZhanDouHuanRen/eft_staff_zdhr_atk.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/ZhanDouHuanRen/eft_staff_zdhr_atk_A.prefab
   - Assets/GameAsset/Effect/Particle/Weapon/ZhanDouHuanRen/eft_staff_zdhr_atk_B.prefab
@@ -550,23 +645,20 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/Common_ScreenBlack.mat
   - Assets/GameAsset/Mat/Material/Common_Sprite_Base.mat
   - Assets/GameAsset/Mat/Material/effect_battle_coins.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_01 1.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_01 2.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_01 3.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_01 4.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_01 5.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_01.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 1.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 2.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 3.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 4.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 5.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 6.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 7.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 8.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03 9.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_03.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 1.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 2.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 3.mat
-  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 4.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 5.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 6.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 7.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 9.mat
+  - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04 12.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropglow_04.mat
   - Assets/GameAsset/Mat/Material/effect_battle_dropitem_01.mat
   - Assets/GameAsset/Mat/Material/effect_battle_goldcoins.mat
@@ -590,6 +682,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_common_line1.mat
   - Assets/GameAsset/Mat/Material/effect_common_ring.mat
   - Assets/GameAsset/Mat/Material/effect_common_ring1.mat
+  - Assets/GameAsset/Mat/Material/effect_common_ring2.mat
   - Assets/GameAsset/Mat/Material/effect_common_rocks.mat
   - Assets/GameAsset/Mat/Material/effect_common_rocksLine.mat
   - Assets/GameAsset/Mat/Material/effect_common_smoke.mat
@@ -613,7 +706,15 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_common_UIdot.mat
   - Assets/GameAsset/Mat/Material/effect_common_UIglow.mat
   - Assets/GameAsset/Mat/Material/effect_common_UIlizi.mat
+  - Assets/GameAsset/Mat/Material/effect_common_UIMask.mat
   - Assets/GameAsset/Mat/Material/effect_common_UIspark.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_01.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_blue small.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_green.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_orange small.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_orange.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_purple small.mat
+  - Assets/GameAsset/Mat/Material/effect_dropglow_purple.mat
   - Assets/GameAsset/Mat/Material/effect_huixinglinghe_a_dot.mat
   - Assets/GameAsset/Mat/Material/effect_lianshegong_feather.mat
   - Assets/GameAsset/Mat/Material/effect_map_guide_01.mat
@@ -627,6 +728,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_mapobject_boxxiaohua_04.mat
   - Assets/GameAsset/Mat/Material/effect_monster_skill_04_01.mat
   - Assets/GameAsset/Mat/Material/effect_monster_skill_04_03.mat
+  - Assets/GameAsset/Mat/Material/effect_monster_skill_04_04 1.mat
   - Assets/GameAsset/Mat/Material/effect_monster_skill_04_04.mat
   - Assets/GameAsset/Mat/Material/effect_player_aobing_Skill_07.mat
   - Assets/GameAsset/Mat/Material/effect_player_aobing_Skill_08.mat
@@ -647,6 +749,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_player_gyc_text_05.mat
   - Assets/GameAsset/Mat/Material/effect_player_kklt_02.mat
   - Assets/GameAsset/Mat/Material/effect_player_kklt_03.mat
+  - Assets/GameAsset/Mat/Material/effect_player_kklt_04 1.mat
   - Assets/GameAsset/Mat/Material/effect_player_kklt_04.mat
   - Assets/GameAsset/Mat/Material/effect_player_kklt_05.mat
   - Assets/GameAsset/Mat/Material/effect_player_lvbu_text_01.mat
@@ -699,6 +802,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_ui_alliance_star.mat
   - Assets/GameAsset/Mat/Material/effect_ui_alliance_teleport.mat
   - Assets/GameAsset/Mat/Material/effect_ui_bosshpbar_light_01.mat
+  - Assets/GameAsset/Mat/Material/effect_ui_btnBossDun_Glow.mat
   - Assets/GameAsset/Mat/Material/effect_ui_btnDungeonNew_01.mat
   - Assets/GameAsset/Mat/Material/effect_ui_btnDungeonNew_02.mat
   - Assets/GameAsset/Mat/Material/effect_ui_btndungeonNew_glow.mat
@@ -716,7 +820,6 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_ui_pvparena_04.mat
   - Assets/GameAsset/Mat/Material/effect_ui_pvparena_05.mat
   - Assets/GameAsset/Mat/Material/effect_ui_pvparena_06.mat
-  - Assets/GameAsset/Mat/Material/effect_ui_pvparena_07.mat
   - Assets/GameAsset/Mat/Material/effect_ui_pvparena_08.mat
   - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_01.mat
   - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_02 1.mat
@@ -725,8 +828,12 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_04.mat
   - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_05.mat
   - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_09.mat
+  - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_10 1.mat
   - Assets/GameAsset/Mat/Material/effect_ui_rewardbox_gain_10.mat
   - Assets/GameAsset/Mat/Material/effect_ui_weaponconfirmpage_01.mat
+  - Assets/GameAsset/Mat/Material/effect_uiactivityscene_fx_01.mat
+  - Assets/GameAsset/Mat/Material/effect_uiactivityscene_fx_02.mat
+  - Assets/GameAsset/Mat/Material/effect_uiactivityscene_fx_03.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_arrow_glow.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_caijuezhiren_body 1.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_caijuezhiren_body.mat
@@ -745,6 +852,8 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_weapon_fangtian_03.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_fangtian_04.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_fangtian_05.mat
+  - Assets/GameAsset/Mat/Material/effect_weapon_fengbaohuangren_02 1.mat
+  - Assets/GameAsset/Mat/Material/effect_weapon_fengbaohuangren_02 2.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_fengbaohuangren_02.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_fengbaohuanren_glow_01.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_fengbaohuanren_glow_02.mat
@@ -832,9 +941,13 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/effect_weapon_zhandouhuanren_glow 1.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_zhandouhuanren_glow 2.mat
   - Assets/GameAsset/Mat/Material/effect_weapon_zhandouhuanren_glow.mat
+  - Assets/GameAsset/Mat/Material/eft_3day_01.mat
   - Assets/GameAsset/Mat/Material/eft_arrow_big_01.mat
+  - Assets/GameAsset/Mat/Material/eft_arrow_big_02 1.mat
+  - Assets/GameAsset/Mat/Material/eft_arrow_big_02.mat
+  - Assets/GameAsset/Mat/Material/eft_arrow_big_03.mat
+  - Assets/GameAsset/Mat/Material/eft_arrow_big_04.mat
   - Assets/GameAsset/Mat/Material/eft_atkbuff_01.mat
-  - Assets/GameAsset/Mat/Material/eft_atkbuff_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_atkbuff_02.mat
   - Assets/GameAsset/Mat/Material/eft_baofeng_01.mat
   - Assets/GameAsset/Mat/Material/eft_baofeng_01_p_01.mat
@@ -847,6 +960,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_baofeng_02.mat
   - Assets/GameAsset/Mat/Material/eft_blade_caijue_01.mat
   - Assets/GameAsset/Mat/Material/eft_blade_caijue_02.mat
+  - Assets/GameAsset/Mat/Material/eft_blade_caijue_02_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_blade_caijue_02_01.mat
   - Assets/GameAsset/Mat/Material/eft_blade_caijue_02_01_p_05.mat
   - Assets/GameAsset/Mat/Material/eft_blade_caijue_02_01_p_mid.mat
@@ -865,10 +979,18 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_blow_common_P_01.mat
   - Assets/GameAsset/Mat/Material/eft_buff_wushengzhiwei_01.mat
   - Assets/GameAsset/Mat/Material/eft_buff_wushengzhiwei_02.mat
+  - Assets/GameAsset/Mat/Material/eft_drop_1.mat
+  - Assets/GameAsset/Mat/Material/eft_drop_show 1.mat
+  - Assets/GameAsset/Mat/Material/eft_drop_show 2.mat
+  - Assets/GameAsset/Mat/Material/eft_drop_show.mat
+  - Assets/GameAsset/Mat/Material/eft_drop_show_02.mat
   - Assets/GameAsset/Mat/Material/eft_fire_01_p_01.mat
+  - Assets/GameAsset/Mat/Material/eft_fire_01_p_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_fire_01_p_02.mat
   - Assets/GameAsset/Mat/Material/eft_fire_01_p_03.mat
   - Assets/GameAsset/Mat/Material/eft_fire_01_p_04.mat
+  - Assets/GameAsset/Mat/Material/eft_fire_01_p_05 1.mat
+  - Assets/GameAsset/Mat/Material/eft_fire_01_p_05.mat
   - Assets/GameAsset/Mat/Material/eft_fire_03_01.mat
   - Assets/GameAsset/Mat/Material/eft_fire_03_02.mat
   - Assets/GameAsset/Mat/Material/eft_guaiwushuliang_buff_01.mat
@@ -900,6 +1022,8 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_Hook.mat
   - Assets/GameAsset/Mat/Material/eft_item_wing_speedstatus_01.mat
   - Assets/GameAsset/Mat/Material/eft_item_wing_speedstatus_02.mat
+  - Assets/GameAsset/Mat/Material/eft_leiji_boom_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_leiji_boom_01.mat
   - Assets/GameAsset/Mat/Material/eft_map_cloud_01.mat
   - Assets/GameAsset/Mat/Material/eft_map_desert_01.mat
   - Assets/GameAsset/Mat/Material/eft_map_forest_01.mat
@@ -909,6 +1033,8 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_map_tomb_01.mat
   - Assets/GameAsset/Mat/Material/eft_monster_21boss_skill_01.mat
   - Assets/GameAsset/Mat/Material/eft_monster_21boss_skill_02.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_25_atk_01.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_25_atk_02.mat
   - Assets/GameAsset/Mat/Material/eft_monster_38_aboss_atk_01.mat
   - Assets/GameAsset/Mat/Material/eft_monster_38_aboss_skill_01.mat
   - Assets/GameAsset/Mat/Material/eft_monster_38_bboss_atk_01.mat
@@ -916,6 +1042,29 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_monster_boss21_atk_01.mat
   - Assets/GameAsset/Mat/Material/eft_monster_boss21_atk_02.mat
   - Assets/GameAsset/Mat/Material/eft_monster_boss21_atk_03.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_45_01.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_47_01.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_48_01.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_48_02.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_48_03.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_53_01.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_55_01_trail.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_boss_55_02.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_01.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_02.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_1.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_2.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_3.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_4.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_5.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_6.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_7.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_8.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_9.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_10.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_11.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_12.mat
+  - Assets/GameAsset/Mat/Material/eft_monster_deadshow_type_13.mat
   - Assets/GameAsset/Mat/Material/eft_monster_shuijin_01.mat
   - Assets/GameAsset/Mat/Material/eft_monster_shuijin_02.mat
   - Assets/GameAsset/Mat/Material/eft_monster_shuijin_03.mat
@@ -932,7 +1081,11 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_monster_shuijin_14.mat
   - Assets/GameAsset/Mat/Material/eft_monster_shuijin_15.mat
   - Assets/GameAsset/Mat/Material/eft_monster_shuijin_16.mat
+  - Assets/GameAsset/Mat/Material/eft_npc_daocaoren_01.mat
+  - Assets/GameAsset/Mat/Material/eft_npc_daocaoren_03.mat
+  - Assets/GameAsset/Mat/Material/eft_npc_kanbanniang_01.mat
   - Assets/GameAsset/Mat/Material/eft_npc_shandian_01.mat
+  - Assets/GameAsset/Mat/Material/eft_npc_shandian_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_npc_shandian_02.mat
   - Assets/GameAsset/Mat/Material/eft_npc_shandian_03.mat
   - Assets/GameAsset/Mat/Material/eft_npc_shandian_04.mat
@@ -982,7 +1135,11 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_player_gyc_04.mat
   - Assets/GameAsset/Mat/Material/eft_player_heroskill.mat
   - Assets/GameAsset/Mat/Material/eft_player_heroskill_02.mat
+  - Assets/GameAsset/Mat/Material/eft_player_kklt_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_player_kklt_02.mat
+  - Assets/GameAsset/Mat/Material/eft_player_kklt_03 1.mat
+  - Assets/GameAsset/Mat/Material/eft_player_kklt_03 2.mat
+  - Assets/GameAsset/Mat/Material/eft_player_kklt_03 3.mat
   - Assets/GameAsset/Mat/Material/eft_player_kklt_03.mat
   - Assets/GameAsset/Mat/Material/eft_player_lfx_01.mat
   - Assets/GameAsset/Mat/Material/eft_player_lfx_02.mat
@@ -1013,12 +1170,16 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_player_tuoer_hammer_09.mat
   - Assets/GameAsset/Mat/Material/eft_Player_Tuoer_Hammer_Thunder_01.mat
   - Assets/GameAsset/Mat/Material/eft_player_xianyu_skill_01.mat
+  - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_01 2.mat
+  - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_01 3.mat
   - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_01.mat
   - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_02.mat
   - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_03.mat
   - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_04.mat
   - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_05.mat
   - Assets/GameAsset/Mat/Material/eft_player_xueren_skill_06.mat
+  - Assets/GameAsset/Mat/Material/eft_sanshegong_990.mat
   - Assets/GameAsset/Mat/Material/eft_shirenhua_zidan_02_P_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_baopogagoshou.mat
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_01.mat
@@ -1026,20 +1187,19 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_04.mat
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_05.mat
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_06.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_bingbao_07 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_07.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_bingbao_08 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_08.mat
   - Assets/GameAsset/Mat/Material/eft_skill_bingbao_09.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dadunbing_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dadunbing_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_01.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_dchh_02 1.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_dchh_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_04 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_04.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_05 1.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_dchh_05.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_06 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_06.mat
   - Assets/GameAsset/Mat/Material/eft_skill_dchh_07 1.mat
@@ -1050,6 +1210,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_04.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_05 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_05.mat
   - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_06.mat
   - Assets/GameAsset/Mat/Material/eft_skill_fuhuojia_07.mat
@@ -1057,23 +1218,25 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_skill_heidong_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_heidong_04.mat
   - Assets/GameAsset/Mat/Material/eft_skill_heidong_05.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_heidong_06.mat
   - Assets/GameAsset/Mat/Material/eft_skill_hyxd_01.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_hyxd_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_hyxd_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jiansu_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jiansu_02.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_jiansu_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jiansu_04.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jiansu_05.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jiansu_06.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_jiansu_07 1.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_jiansu_07.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_jiansu_08.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_04 1.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_jlw_04.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_05.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_06 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_06.mat
   - Assets/GameAsset/Mat/Material/eft_skill_jlw_07.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_leiji_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_leiji_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_leiji_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_leiji_03 1.mat
@@ -1102,13 +1265,15 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_skill_LTWJ_06 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_LTWJ_06.mat
   - Assets/GameAsset/Mat/Material/eft_skill_LTWJ_07 1.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_LTWJ_07 2.mat
   - Assets/GameAsset/Mat/Material/eft_skill_LTWJ_07.mat
   - Assets/GameAsset/Mat/Material/eft_skill_LTWJ_08.mat
   - Assets/GameAsset/Mat/Material/eft_skill_shandian_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_shandian_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_shandian_02 1.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_shandian_02 2.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_shandian_02 3.mat
   - Assets/GameAsset/Mat/Material/eft_skill_shandian_02.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_shandian_03 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_shandian_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_wuxianhuoli_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_wuxianhuoli_02.mat
@@ -1128,14 +1293,20 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_02_P_mat.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_03.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_04.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_05.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_06.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_07.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huanyuexingdan_big_hit_mat.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huimiexuanfeng_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huimiexuanfeng_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_01.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_03.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_04.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_05.mat
-  - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_06.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_huojingling_07.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_jinjituci_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_jinjituci_02.mat
@@ -1149,6 +1320,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_skill_zd_xingdan_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_xingdan_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_xingdan_03.mat
+  - Assets/GameAsset/Mat/Material/eft_skill_zd_xuanfeng_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_xuanfeng_01.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_xuanfeng_02.mat
   - Assets/GameAsset/Mat/Material/eft_skill_zd_xuanfeng_03.mat
@@ -1198,16 +1370,14 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_a_07.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_a_08.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_a_09.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_a_10 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_a_10.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_a_12.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_04.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_05.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_06.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_07.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_08.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_09.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_10.mat
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_11.mat
@@ -1218,6 +1388,14 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_bailianqiang_b_16.mat
   - Assets/GameAsset/Mat/Material/eft_staff_baofeng_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 3.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 4.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 5.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 6.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 7.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 8.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01 9.mat
   - Assets/GameAsset/Mat/Material/eft_staff_baofeng_trail_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fangtian_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fangtian_02.mat
@@ -1287,14 +1465,14 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_04_trail.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_fbhr_05 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_05.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_01.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_04_trail.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_06.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_07 1.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_fbhr_a_07.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fbhr_b_01_trail.mat
   - Assets/GameAsset/Mat/Material/eft_staff_FBHR_b_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_FBHR_b_02 2.mat
@@ -1304,6 +1482,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_fengbaohuanren_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fengbaohuanren_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fengbaohuanren_03.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_fire_03 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_fire_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_gyc_text_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_02_b_01 1.mat
@@ -1315,6 +1494,8 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_03_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_03_02 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_03_02.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_hxlh_04_a_03 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_hxlh_04_a_03 2.mat
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_04_a_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_04_a_05 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_hxlh_04_a_hit_Particle_mat.mat
@@ -1352,8 +1533,12 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_ld_09.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_11.mat
   - Assets/GameAsset/Mat/Material/eft_staff_LD_12.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_13 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_13 2.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_13.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_14 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_14.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_15 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_15.mat
   - Assets/GameAsset/Mat/Material/eft_staff_LD_19 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_22.mat
@@ -1386,6 +1571,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_LD_dragon_01Trail.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_dragon_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_LD_dragon_02Trail.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_dragon_03 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_dragon_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_dragon_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_dragon_05.mat
@@ -1395,8 +1581,17 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_LD_skill_01 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_02.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_03 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_03 2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_03 3.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_03.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_04 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_04 2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_04 3.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_04 4.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_04.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_05 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_05 2.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_06.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_skill_07.mat
@@ -1412,12 +1607,15 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_ld_UP_06.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_UP_07.mat
   - Assets/GameAsset/Mat/Material/eft_staff_ld_UP_08.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_lianshegong_boom1 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_lianshegong_boom1 2.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lianshegong_boom1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_03 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_05.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_07 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_07.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_08.mat
   - Assets/GameAsset/Mat/Material/eft_staff_lxl_03_09.mat
@@ -1468,7 +1666,9 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_shengguang_01_p_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_02.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_03 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_03.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_04 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_shengguang_05_a_p_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_skill_fire_01.mat
@@ -1478,7 +1678,12 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_05.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_06 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_06 2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_06 3.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_06 4.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_06.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_07 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_atkboom_07.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_blend.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_bursthit_01.mat
@@ -1488,6 +1693,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_skill_income_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_skill_income_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_stkboom_07.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_slzn_stkboom_08 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_stkboom_08.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_thunder1 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_slzn_trail 1.mat
@@ -1496,7 +1702,9 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_weapon_trigger_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_daozu1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_daozu2 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_daozu2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_daozu3 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_daozu3.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_daozu6.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_a_08_taichi.mat
@@ -1547,6 +1755,11 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_04.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_05 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_05 2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_05 3.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_05 4.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_05 5.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_06.mat
   - Assets/GameAsset/Mat/Material/eft_staff_wxzj_b_07.mat
@@ -1603,14 +1816,16 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_01_1 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_01_1.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_03.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_05 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_05 2.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_05 3.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_06.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_07 1.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_07 2.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_07 3.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_07 4.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_07.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_08.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_09.mat
@@ -1641,7 +1856,6 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_b_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_b_02.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_b_03.mat
-  - Assets/GameAsset/Mat/Material/eft_staff_yfdg_b_04Fall.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_b_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_yfdg_b_06.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_atk_02.mat
@@ -1656,7 +1870,9 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_04.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_05.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_06.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_07 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_07.mat
+  - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_08 1.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_skill_08.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_ultra_01.mat
   - Assets/GameAsset/Mat/Material/eft_staff_zdhr_ultra_03.mat
@@ -1677,6 +1893,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_weapon_arrow_01_skill 2.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_arrow_01_skill 3.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_arrow_01_skill.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_arrow_jianyu_Trail_a 1.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_arrow_jianyu_Trail_a.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_arrow_jianyu_Trail_a1.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_arrow_jianyu_Trail_a2.mat
@@ -1689,8 +1906,16 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_weapon_bailianqiang_02_trail.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_bailianqiang_03_trail.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_bailianqiang_04_trail.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_baoshe_fall_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_baoshe_progress_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_baoshe_progress_02.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_baoshegong_88.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_baoshegong_90.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_jfzg_01.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_jfzg_02.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_jianyuzhinv_f1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_jianyuzhinv_f2.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_jianyuzhinv_f3.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_jifengzhigong_02.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_jifengzhigong_03.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_jifengzhigong_04.mat
@@ -1699,6 +1924,28 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_weapon_ldlyq_03.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_ldlyq_04.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_ldlyq_05.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_01 2.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_B_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_B_02.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_En_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_En_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_En_02 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_En_02.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_En_03 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_lianshegong_En_03.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshe_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshe_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshe_progress_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshe_progress_02.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_02 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_02.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_78.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_90.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_B_01.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_B_02 1.mat
+  - Assets/GameAsset/Mat/Material/eft_weapon_sanshegong_B_02.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_wanxiangzhijing_a_01.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_wanxiangzhijing_a_02.mat
   - Assets/GameAsset/Mat/Material/eft_weapon_wanxiangzhijing_a_03.mat
@@ -1713,6 +1960,32 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/eft_weaponsmith_anjin_01.mat
   - Assets/GameAsset/Mat/Material/eft_weaponsmith_anjin_02.mat
   - Assets/GameAsset/Mat/Material/eft_xianzhezhizhang_atk_01.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_faqi_01.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_faqi_02.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_faqi_03.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_faqi_04.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_faqi_05.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_01.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_03 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_03.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_04 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_04 2.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_spear_04.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_01 2.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_01 3.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_01.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_02 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_02.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_03.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_04.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_atk_1 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_atk_1 2.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_aoe_atk_1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_solo_01 1.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_solo_01.mat
+  - Assets/GameAsset/Mat/Material/eft_zb_sword_solo_02.mat
   - Assets/GameAsset/Mat/Material/indicator_arc Centre1.mat
   - Assets/GameAsset/Mat/Material/indicator_Circle Centre1.mat
   - Assets/GameAsset/Mat/Material/indicator_Line Body1.mat
@@ -1725,6 +1998,8 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/Material/UITileMove.mat
   - Assets/GameAsset/Mat/Material/UITileMove2.mat
   - Assets/GameAsset/Mat/Material/UITileMove_GachaBG.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_skillrefresh_01.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_skillrefresh_02.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_7day_01.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_7day_02.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_alliance_bossstatus_01.mat
@@ -1790,6 +2065,13 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/UIMaterial/effect_UI_fire.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_gacha_gainhr 02.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_gacha_gainhr.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gain_skill_fx_01.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gain_skill_fx_02.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gain_skill_fx_03.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gain_skill_fx_04.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gainnot.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gameover_glowidle_01.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_gameover_lose_01.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_giftpack_shop_progress_01.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_giftpack_shop_progress_02.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_giftpackshop_progress.mat
@@ -1797,6 +2079,7 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_glows.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_glows1.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_glows2.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_glows3.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_glows4.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_hero_starup_01.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_hero_starup_02.mat
@@ -1831,6 +2114,12 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_pvpgameover_glow.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_qualityitem_orange.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_qualityitem_purple.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardbox_select_fx_01.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardbox_select_fx_02.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardbox_select_fx_03.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardbox_select_fx_04.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardbox_select_fx_05.mat
+  - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardbox_select_fx_06.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_rewardboxpage2_selectFrame.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_StageReward_01.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_tiles.mat
@@ -1840,7 +2129,10 @@ MonoBehaviour:
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_vip_iconparts.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_vip_iconsaoguang.mat
   - Assets/GameAsset/Mat/UIMaterial/effect_ui_vip_TequanNewItem_idle.mat
-  - Assets/GameAsset/Mat/UIMaterial/effect_ui_weaponcomfirm_black_gold.mat
+  - Assets/GameAsset/Mat/UIMaterial/eft_3day_glow.mat
+  - Assets/GameAsset/Mat/UIMaterial/eft_ui_3day_bg_01.mat
+  - Assets/GameAsset/Mat/UIMaterial/eft_ui_3day_bg_02.mat
+  - Assets/GameAsset/Mat/UIMaterial/eft_ui_3day_bg_03.mat
   - Assets/GameAsset/Mat/UIMaterial/SpineUIDefault.mat
   - Assets/GameAsset/Mat/UIMaterial/UIBlurMask.mat
   - Assets/GameAsset/Mat/UIMaterial/UIBreath.mat

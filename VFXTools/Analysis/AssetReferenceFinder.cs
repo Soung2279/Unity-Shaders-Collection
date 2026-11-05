@@ -1577,6 +1577,7 @@ public class VFXToolsWindow : EditorWindow
     private Vector2 matScrollPos;
     private List<MatGroup> matGroups = new List<MatGroup>();
     private bool matIsAnalyzing = false;
+    private int matScannedCount;
 
     public class MatInfo
     {
@@ -1596,8 +1597,8 @@ public class VFXToolsWindow : EditorWindow
 
     void DrawMatSimilarityTab()
     {
-        GUILayout.Label("材质相似性分析器", EditorStyles.boldLabel);
-        EditorGUILayout.HelpBox("扫描指定目录，将使用相同贴图的材质归组，找出可合并优化的重复材质。", MessageType.Info);
+        GUILayout.Label("材质复用分析", EditorStyles.boldLabel);
+        EditorGUILayout.HelpBox("结果分为两类：①属性完全一致，可考虑共用同一材质；②共享贴图但其他属性不同，仅作为人工核对线索。材质数量不等于可合并数量；此工具只分析，不自动修改材质或引用。", MessageType.Info);
         EditorGUILayout.Space();
 
         EditorGUILayout.BeginHorizontal();
@@ -1637,6 +1638,7 @@ public class VFXToolsWindow : EditorWindow
         {
             EditorUtility.DisplayProgressBar("分析材质", "正在查找材质文件...", 0f);
             var allMats = FindAllMaterials();
+            matScannedCount = allMats.Count;
             if (allMats.Count == 0)
             {
                 EditorUtility.DisplayDialog("警告", $"在目录 {matTargetDir} 中未找到材质文件", "确定");
@@ -1690,8 +1692,7 @@ public class VFXToolsWindow : EditorWindow
                 string propName = ShaderUtil.GetPropertyName(shader, i);
                 if (!mat.HasProperty(propName)) continue;
                 Texture tex = mat.GetTexture(propName);
-                if (tex != null)
-                    info.textures[propName] = AssetDatabase.GetAssetPath(tex);
+                info.textures[propName] = tex == null ? "<None>" : AssetDatabase.GetAssetPath(tex);
             }
         }
     }
@@ -1738,8 +1739,28 @@ public class VFXToolsWindow : EditorWindow
         matGroups.Clear();
         foreach (var shaderGroup in materials.GroupBy(m => m.material.shader?.name ?? "Unknown"))
         {
-            foreach (var g in FindSimilarMatGroups(shaderGroup.ToList()).Where(g => g.Count > 1))
-                matGroups.Add(new MatGroup { shaderName = shaderGroup.Key, materials = g });
+            var remaining = shaderGroup.ToList();
+            while (remaining.Count > 1)
+            {
+                var seed = remaining[0];
+                var exact = remaining.Where(other => AreMatsEquivalent(seed.material, other.material)).ToList();
+                if (exact.Count > 1)
+                {
+                    matGroups.Add(new MatGroup { shaderName = shaderGroup.Key, materials = exact, isExpanded = false });
+                    foreach (var item in exact) remaining.Remove(item);
+                    continue;
+                }
+                var similar = remaining.Where(other => other != seed && AreMatsTextureSimilar(seed, other)).ToList();
+                if (similar.Count > 0)
+                {
+                    var candidates = new List<MatInfo> { seed };
+                    candidates.AddRange(similar);
+                    matGroups.Add(new MatGroup { shaderName = shaderGroup.Key + "（共享贴图，需核对）", materials = candidates, isExpanded = false });
+                    foreach (var item in candidates) remaining.Remove(item);
+                    continue;
+                }
+                remaining.RemoveAt(0);
+            }
         }
         matGroups.Sort((a, b) => b.materials.Count.CompareTo(a.materials.Count));
     }
@@ -1763,7 +1784,35 @@ public class VFXToolsWindow : EditorWindow
         return result;
     }
 
+    bool AreMatsEquivalent(Material a, Material b)
+    {
+        if (a == null || b == null || a.shader != b.shader || a.renderQueue != b.renderQueue ||
+            a.enableInstancing != b.enableInstancing || a.doubleSidedGI != b.doubleSidedGI ||
+            !a.shaderKeywords.OrderBy(x => x).SequenceEqual(b.shaderKeywords.OrderBy(x => x))) return false;
+        for (int i = 0; i < ShaderUtil.GetPropertyCount(a.shader); i++)
+        {
+            string prop = ShaderUtil.GetPropertyName(a.shader, i);
+            switch (ShaderUtil.GetPropertyType(a.shader, i))
+            {
+                case ShaderUtil.ShaderPropertyType.Color: if (a.GetColor(prop) != b.GetColor(prop)) return false; break;
+                case ShaderUtil.ShaderPropertyType.Vector: if (a.GetVector(prop) != b.GetVector(prop)) return false; break;
+                case ShaderUtil.ShaderPropertyType.Float:
+                case ShaderUtil.ShaderPropertyType.Range: if (!Mathf.Approximately(a.GetFloat(prop), b.GetFloat(prop))) return false; break;
+                case ShaderUtil.ShaderPropertyType.TexEnv:
+                    if (a.GetTexture(prop) != b.GetTexture(prop) || a.GetTextureScale(prop) != b.GetTextureScale(prop) || a.GetTextureOffset(prop) != b.GetTextureOffset(prop)) return false;
+                    break;
+            }
+        }
+        return true;
+    }
+
     bool AreMatsTextureSimilar(MatInfo a, MatInfo b)
+    {
+        if (a.textures.Count == 0 || b.textures.Count == 0) return false;
+        return a.textures.Any(kvp => kvp.Value != "<None>" && b.textures.TryGetValue(kvp.Key, out string value) && value == kvp.Value);
+    }
+
+    bool AreMatsTextureSimilar_UNUSED(MatInfo a, MatInfo b)
     {
         if (a.textures.Count == 0 && b.textures.Count == 0) return false;
         if (a.textures.Count != b.textures.Count) return false;
@@ -1781,34 +1830,21 @@ public class VFXToolsWindow : EditorWindow
 
     void DisplayMatResults()
     {
-        EditorGUILayout.LabelField($"分析结果 (共 {matGroups.Count} 组)", EditorStyles.boldLabel);
+        int exactGroups = matGroups.Count(g => !g.shaderName.Contains("（共享贴图，需核对）"));
+        int exactCandidates = matGroups.Where(g => !g.shaderName.Contains("（共享贴图，需核对）")).Sum(g => g.materials.Count);
+        EditorGUILayout.HelpBox($"扫描材质：{matScannedCount} 个\n属性完全一致：{exactGroups} 组 / {exactCandidates} 个材质（可考虑归并引用）\n共享贴图待核对：{matGroups.Count - exactGroups} 组\n注意：共享贴图不代表材质等价；理论节省数只统计属性完全一致组，且仍需人工检查资产引用。", MessageType.Info);
+        if (matGroups.Count == 0) { EditorGUILayout.HelpBox("没有发现重复材质或共享贴图候选。", MessageType.Info); return; }
         matScrollPos = EditorGUILayout.BeginScrollView(matScrollPos);
-
         foreach (var group in matGroups)
         {
-            string severity = group.materials.Count >= 10 ? " - 严重重复" :
-                              group.materials.Count >= 5  ? " - 中度重复" : " - 轻度重复";
-            GUIStyle groupStyle = new GUIStyle(EditorStyles.foldout)
-            {
-                fontStyle = FontStyle.Bold,
-                normal = { textColor = GetMatGroupColor(group.materials.Count) },
-                onNormal = { textColor = GetMatGroupColor(group.materials.Count) }
-            };
-
-            Rect rect = GUILayoutUtility.GetRect(new GUIContent(group.shaderName + severity), groupStyle);
-            group.isExpanded = EditorGUI.Foldout(rect, group.isExpanded, group.shaderName + severity, true, groupStyle);
-
-            if (group.isExpanded)
-            {
-                EditorGUI.indentLevel++;
-                foreach (var info in group.materials) DisplayMatInfo(info);
-                EditorGUI.indentLevel--;
-                EditorGUILayout.Space();
-            }
+            bool exact = !group.shaderName.Contains("（共享贴图，需核对）");
+            string heading = (exact ? "可考虑复用" : "共享贴图，需核对") + $" | {group.materials.Count} 个 | {group.shaderName.Replace("（共享贴图，需核对）", "")}";
+            group.isExpanded = EditorGUILayout.Foldout(group.isExpanded, heading, true, EditorStyles.foldoutHeader);
+            if (!group.isExpanded) continue;
+            EditorGUILayout.HelpBox(exact ? "Shader、关键字、渲染设置及所有 Shader 属性一致。确认使用场景与资源规范后，可考虑把引用统一到同一材质。" : "此组仅因共用至少一个贴图槽位而被列出；颜色、数值、贴图变换或渲染设置可能不同，不应直接合并。", exact ? MessageType.Info : MessageType.Warning);
+            foreach (var info in group.materials) DisplayMatInfo(info);
         }
-
         EditorGUILayout.EndScrollView();
-        DisplayMatStatistics();
     }
 
     void DisplayMatInfo(MatInfo info)
@@ -1817,9 +1853,9 @@ public class VFXToolsWindow : EditorWindow
         EditorGUILayout.BeginHorizontal();
         EditorGUILayout.ObjectField("", info.material, typeof(Material), false, GUILayout.Width(200));
         EditorGUILayout.BeginVertical();
-        EditorGUILayout.LabelField(info.material.name, EditorStyles.boldLabel);
-        EditorGUILayout.LabelField(info.path, EditorStyles.miniLabel);
-        EditorGUILayout.LabelField($"引用数量: {info.referencedBy.Count}", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField($"{info.material.name}", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(info.path, EditorStyles.miniLabel);
+            EditorGUILayout.LabelField($"Prefab 引用：{info.referencedBy.Count} 个", EditorStyles.miniLabel);
         EditorGUILayout.EndVertical();
         if (GUILayout.Button("定位", GUILayout.Width(50)))
         {
@@ -1861,13 +1897,8 @@ public class VFXToolsWindow : EditorWindow
         int moderate = matGroups.Count(g => g.materials.Count >= 5 && g.materials.Count < 10);
         int light    = matGroups.Count(g => g.materials.Count < 5);
 
-        string stats = $"统计信息:\n" +
-                       $"  相似材质组: {matGroups.Count}\n" +
-                       $"  严重重复组 (>=10个): {severe}\n" +
-                       $"  中度重复组 (5-9个): {moderate}\n" +
-                       $"  轻度重复组 (2-4个): {light}\n" +
-                       $"  可优化材质数: {total}\n" +
-                       $"  潜在节省: {total - matGroups.Count} 个材质";
+        int exactGroups = matGroups.Count(g => !g.shaderName.Contains("（共享贴图，需核对）"));
+        string stats = $"扫描范围：{matTargetDir}\n扫描材质：{matGroups.SelectMany(g => g.materials).Select(m => m.path).Distinct().Count()} 个出现在候选组\n属性完全一致组：{exactGroups}\n共享贴图待核对组：{matGroups.Count - exactGroups}\n候选材质数：{total}\n严格一致组理论上最多可减少：{matGroups.Where(g => !g.shaderName.Contains("（共享贴图，需核对）")).Sum(g => g.materials.Count - 1)} 个材质资产（仍需确认引用与项目规范）";
         MessageType msgType = severe > 0 ? MessageType.Error :
                               moderate > 0 ? MessageType.Warning : MessageType.Info;
         EditorGUILayout.HelpBox(stats, msgType);

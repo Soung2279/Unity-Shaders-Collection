@@ -32,6 +32,7 @@ MonoBehaviour:
   - Assets/GameAsset/Sprite/Icon/PlayerHead
   - Assets/GameAsset/Sprite/UI/7Day
   - Assets/GameAsset/Sprite/UI/Abilities
+  - Assets/GameAsset/Sprite/UI/Activity
   - Assets/GameAsset/Sprite/UI/Alliance
   - Assets/GameAsset/Sprite/UI/Battle
   - Assets/GameAsset/Sprite/UI/BattleMain
@@ -41,6 +42,7 @@ MonoBehaviour:
   - Assets/GameAsset/Sprite/UI/Equip
   - Assets/GameAsset/Sprite/UI/FuBen
   - Assets/GameAsset/Sprite/UI/FuLi
+  - Assets/GameAsset/Sprite/UI/GameOver
   - Assets/GameAsset/Sprite/UI/GiftPack
   - Assets/GameAsset/Sprite/UI/Main
   - Assets/GameAsset/Sprite/UI/PVPArena
