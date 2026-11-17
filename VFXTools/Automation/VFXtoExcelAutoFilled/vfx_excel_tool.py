@@ -88,41 +88,7 @@ def normalize_non_negative_int(value, field_name):
     return parsed
 
 
-def read_row_data(ws, row):
-    return {
-        "rowIndex": int_to_str(row + 1),
-        "id": int_to_str(cell_int(ws.cell_value(row, 0))),
-        "remark": str(ws.cell_value(row, 1)),
-        "name": str(ws.cell_value(row, 2)),
-        "resource": str(ws.cell_value(row, 3)),
-        "vfxType": int_to_str(cell_int(ws.cell_value(row, 4))),
-        "rangeSize": int_to_str(cell_int(ws.cell_value(row, 5))),
-        "scaleFactor": int_to_str(cell_int(ws.cell_value(row, 6))),
-        "attachPoint": int_to_str(cell_int(ws.cell_value(row, 7))),
-        "rotationRule": int_to_str(cell_int(ws.cell_value(row, 8))),
-        "soundId": int_to_str(cell_int(ws.cell_value(row, 9))),
-        "isHit": int_to_str(normalize_binary(ws.cell_value(row, 10), "IsHit")),
-        "isShock": int_to_str(normalize_binary(ws.cell_value(row, 11), "IsShock")),
-        "shockLateTime": int_to_str(normalize_non_negative_int(ws.cell_value(row, 12), "ShockLateTime")),
-    }
-
-
-def build_row_values(data):
-    return [
-        to_cell(data['id']),
-        data['remark'],
-        data['name'],
-        data['resource'],
-        to_cell(data['vfxType']),
-        to_cell(data['rangeSize']),
-        to_cell(data['scaleFactor']),
-        to_cell(data['attachPoint']),
-        to_cell(data['rotationRule']),
-        to_cell(data['soundId']),
-        normalize_binary(data.get('isHit', 0), "IsHit"),
-        normalize_binary(data.get('isShock', 0), "IsShock"),
-        normalize_non_negative_int(data.get('shockLateTime', 0), "ShockLateTime"),
-    ]
+from vfx_excel_schema import read_schema, read_row_data, build_row_values, column_index
 
 
 def get_cell_style(rb, ref_row, col):
@@ -213,7 +179,7 @@ def resolve_target_row(ws, data):
         return None
 
     for row in range(DATA_START_ROW, ws.nrows):
-        if cell_int(ws.cell_value(row, 0)) == target_id:
+        if cell_int(ws.cell_value(row, column_index(ws, 'ID'))) == target_id:
             return row
     return None
 
@@ -233,8 +199,8 @@ def cmd_check_id(excel_path, id_str):
     ws = rb.sheet_by_index(0)
 
     for row in range(DATA_START_ROW, ws.nrows):
-        if cell_int(ws.cell_value(row, 0)) == id_val:
-            print(str(ws.cell_value(row, 2)).strip())
+        if cell_int(ws.cell_value(row, column_index(ws, 'ID'))) == id_val:
+            print(str(ws.cell_value(row, column_index(ws, 'Name'))).strip())
             sys.exit(0)
 
     print("NOT_FOUND")
@@ -258,8 +224,8 @@ def cmd_overwrite(excel_path, json_path):
 
     wb = xl_copy(rb)
     ws_w = wb.get_sheet(0)
-    row_values = build_row_values(data)
-    for col, value in enumerate(row_values):
+    row_values = build_row_values(data, ws)
+    for col, value in row_values:
         ws_w.write(target_row, col, value, get_cell_style(rb, target_row, col))
 
     save_workbook(wb, excel_path)
@@ -290,8 +256,8 @@ def cmd_overwrite_batch(excel_path, json_path):
             print(f"错误：未找到目标行，rowIndex={item.get('rowIndex', '')}，ID={item.get('id', '')}。")
             sys.exit(3)
 
-        row_values = build_row_values(item)
-        for col, value in enumerate(row_values):
+        row_values = build_row_values(item, ws)
+        for col, value in row_values:
             ws_w.write(target_row, col, value, get_cell_style(rb, target_row, col))
 
     save_workbook(wb, excel_path)
@@ -314,7 +280,7 @@ def cmd_get_by_id(excel_path, id_str):
     ws = rb.sheet_by_index(0)
 
     for row in range(DATA_START_ROW, ws.nrows):
-        if cell_int(ws.cell_value(row, 0)) == id_val:
+        if cell_int(ws.cell_value(row, column_index(ws, 'ID'))) == id_val:
             print(json.dumps(read_row_data(ws, row), ensure_ascii=False))
             sys.exit(0)
 
@@ -332,7 +298,7 @@ def cmd_get_last_id(excel_path):
 
     last_id = None
     for row in range(DATA_START_ROW, ws.nrows):
-        value = cell_int(ws.cell_value(row, 0))
+        value = cell_int(ws.cell_value(row, column_index(ws, 'ID')))
         if value is not None:
             last_id = value
 
@@ -354,7 +320,7 @@ def cmd_get_by_name(excel_path, name_json_path):
     rb = xlrd.open_workbook(excel_path)
     ws = rb.sheet_by_index(0)
     for row in range(DATA_START_ROW, ws.nrows):
-        if str(ws.cell_value(row, 2)).strip() == name_target:
+        if str(ws.cell_value(row, column_index(ws, 'Name'))).strip() == name_target:
             print(json.dumps(read_row_data(ws, row), ensure_ascii=False))
             sys.exit(0)
 
@@ -378,7 +344,7 @@ def cmd_search_by_remark(excel_path, keyword_json_path):
     ws = rb.sheet_by_index(0)
     results = []
     for row in range(DATA_START_ROW, ws.nrows):
-        remark = str(ws.cell_value(row, 1))
+        remark = str(ws.cell_value(row, column_index(ws, 'remark')))
         if keyword_lower in remark.lower():
             results.append(read_row_data(ws, row))
 
@@ -395,7 +361,7 @@ def cmd_export_all(excel_path, cache_json_path):
     ws = rb.sheet_by_index(0)
     rows = []
     for row in range(DATA_START_ROW, ws.nrows):
-        raw_id = ws.cell_value(row, 0)
+        raw_id = ws.cell_value(row, column_index(ws, 'ID'))
         if raw_id == '' or raw_id is None:
             continue
         rows.append(read_row_data(ws, row))
@@ -404,6 +370,8 @@ def cmd_export_all(excel_path, cache_json_path):
         os.makedirs(os.path.dirname(os.path.abspath(cache_json_path)), exist_ok=True)
         with open(cache_json_path, 'w', encoding='utf-8') as file:
             json.dump(rows, file, ensure_ascii=False)
+        with open(cache_json_path + '.schema.json', 'w', encoding='utf-8') as file:
+            json.dump({'items': read_schema(ws)}, file, ensure_ascii=False)
     except Exception as exc:
         print(f"错误：写入缓存文件失败: {exc}")
         sys.exit(3)
@@ -413,6 +381,12 @@ def cmd_export_all(excel_path, cache_json_path):
 
 
 def main():
+    if len(sys.argv) >= 4 and sys.argv[1] == '--schema':
+        ws = xlrd.open_workbook(sys.argv[2]).sheet_by_index(0)
+        with open(sys.argv[3], 'w', encoding='utf-8') as file:
+            json.dump({'items': read_schema(ws)}, file, ensure_ascii=False)
+        return
+
     if len(sys.argv) >= 3 and sys.argv[1] == '--get-last-id':
         cmd_get_last_id(sys.argv[2])
         return
@@ -469,26 +443,26 @@ def main():
     ws = rb.sheet_by_index(0)
 
     for row in range(DATA_START_ROW, ws.nrows):
-        existing_id = cell_int(ws.cell_value(row, 0))
+        existing_id = cell_int(ws.cell_value(row, column_index(ws, 'ID')))
         if existing_id is not None and existing_id == new_id:
-            row_name = ws.cell_value(row, 2)
+            row_name = ws.cell_value(row, column_index(ws, 'Name'))
             print(f"ID 重复：'{new_id}' 已存在于第 {row + 1} 行（名称：{row_name}）")
             sys.exit(1)
 
     for row in range(DATA_START_ROW, ws.nrows):
-        raw_name = str(ws.cell_value(row, 2)).strip()
+        raw_name = str(ws.cell_value(row, column_index(ws, 'Name'))).strip()
         if raw_name and raw_name == new_name:
-            row_id = ws.cell_value(row, 0)
+            row_id = ws.cell_value(row, column_index(ws, 'ID'))
             print(f"名称重复：'{new_name}' 已存在于第 {row + 1} 行（ID：{row_id}）")
             sys.exit(2)
 
     wb = xl_copy(rb)
     ws_w = wb.get_sheet(0)
     new_row = ws.nrows
-    row_values = build_row_values(data)
+    row_values = build_row_values(data, ws, append=True)
 
     ref_row = ws.nrows - 1
-    for col, value in enumerate(row_values):
+    for col, value in row_values:
         ws_w.write(new_row, col, value, get_cell_style(rb, ref_row, col))
 
     save_workbook(wb, excel_path)

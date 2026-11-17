@@ -483,16 +483,7 @@ public class VFXDiffCheckWindow : EditorWindow
                 batch.Append($"\"id\":{IntFieldToJson(row.id)},");
                 batch.Append($"\"name\":\"{EscapeJson(row.name)}\",");
                 batch.Append($"\"resource\":\"{EscapeJson(overrideResources[i])}\",");
-                batch.Append($"\"vfxType\":{IntFieldToJson(!string.IsNullOrEmpty(overrideVfxTypes?[i]) ? overrideVfxTypes[i] : row.vfxType)},");
-                batch.Append($"\"rangeSize\":{IntFieldToJson(row.rangeSize)},");
-                batch.Append($"\"scaleFactor\":{IntFieldToJson(row.scaleFactor)},");
-                batch.Append($"\"attachPoint\":{IntFieldToJson(row.attachPoint)},");
-                batch.Append($"\"rotationRule\":{IntFieldToJson(row.rotationRule)},");
-                batch.Append($"\"soundId\":{IntFieldToJson(row.soundId)},");
-                batch.Append($"\"isHit\":{IntFieldToJson(row.isHit)},");
-                batch.Append($"\"isShock\":{IntFieldToJson(row.isShock)},");
-                batch.Append($"\"shockLateTime\":{NonNegativeIntFieldToJson(row.shockLateTime)},");
-                batch.Append($"\"remark\":\"{EscapeJson(row.remark)}\"");
+                batch.Append($"\"vfxType\":{IntFieldToJson(!string.IsNullOrEmpty(overrideVfxTypes?[i]) ? overrideVfxTypes[i] : row.vfxType)}");
                 batch.Append("}");
 
                 savedIndices.Add(i);

@@ -38,6 +38,10 @@ public class LootBootVFXtoExcel : EditorWindow
     private string fieldSoundId = "";
     private bool fieldIsHit;
     private bool fieldIsShock;
+    private VFXExtraField[] extraFields = new VFXExtraField[0];
+    private string schemaSource = "";
+    private long schemaStamp;
+    private string schemaError = "";
     private int fieldShockLateTime;
 
     // ── 下拉选项 ──────────────────────────────────────────────
@@ -113,6 +117,7 @@ public class LootBootVFXtoExcel : EditorWindow
                 }
             }
         }
+        EnsureDynamicSchema();
         // ── 清除配置按钮 ──────────────────────────────────────
         Color savedBg = GUI.backgroundColor;
         GUI.backgroundColor = new Color(0.75f, 0.75f, 0.75f);
@@ -263,6 +268,8 @@ public class LootBootVFXtoExcel : EditorWindow
             fieldRemark = EditorGUILayout.TextArea(fieldRemark, GUILayout.MinHeight(40f));
         }
 
+        VFXDynamicColumns.DrawFields(extraFields);
+        if (!string.IsNullOrEmpty(schemaError)) EditorGUILayout.HelpBox(schemaError, MessageType.Warning);
         EditorGUILayout.EndScrollView();
 
         EditorGUIUtility.labelWidth = savedLabelWidth;
@@ -309,18 +316,6 @@ public class LootBootVFXtoExcel : EditorWindow
                 GUILayout.Height(26f)))
                 CheckRangeSize();
 
-            GUI.backgroundColor = new Color(1f, 0.65f, 0.65f);
-            if (GUILayout.Button(new GUIContent("受击检查",
-                "打开所有 IsHit=1 的受击特效配置，支持编辑、保存及参数回填。"),
-                GUILayout.Height(26f)))
-                OpenHitCheck();
-
-            GUI.backgroundColor = new Color(1f, 0.82f, 0.35f);
-            if (GUILayout.Button(new GUIContent("震屏检查",
-                "打开所有 IsShock=1 的震屏特效配置，支持编辑、保存及参数回填。"),
-                GUILayout.Height(26f)))
-                OpenShockCheck();
-
             GUI.backgroundColor = savedBgPrev;
         }
 
@@ -335,6 +330,7 @@ public class LootBootVFXtoExcel : EditorWindow
     /// </summary>
     private void ClearAllFields()
     {
+        foreach (var field in extraFields) field.value = "";
         droppedPrefab     = null;
         fieldId           = "";
         fieldRemark       = "";
@@ -448,6 +444,8 @@ public class LootBootVFXtoExcel : EditorWindow
     /// </summary>
     private void OverwriteToExcel()
     {
+        EnsureDynamicSchema();
+        if (!string.IsNullOrEmpty(schemaError)) { EditorUtility.DisplayDialog("无法保存", schemaError, "确定"); return; }
         if (string.IsNullOrEmpty(excelPath) || !File.Exists(excelPath))
         {
             EditorUtility.DisplayDialog("错误", $"Excel 文件路径无效，请检查路径设置。\n当前路径：{excelPath}", "确定");
@@ -504,7 +502,8 @@ public class LootBootVFXtoExcel : EditorWindow
         sb.Append($"\"soundId\":{IntFieldToJson(fieldSoundId)},");
         sb.Append($"\"isHit\":{(fieldIsHit ? 1 : 0)},");
         sb.Append($"\"isShock\":{(fieldIsShock ? 1 : 0)},");
-        sb.Append($"\"shockLateTime\":{fieldShockLateTime}");
+        sb.Append($"\"shockLateTime\":{fieldShockLateTime},");
+        sb.Append("\"extraFields\":" + VFXDynamicColumns.Json(extraFields));
         sb.Append("}");
 
         string tempJson = Path.GetTempFileName();
@@ -571,6 +570,8 @@ public class LootBootVFXtoExcel : EditorWindow
     /// </summary>
     private void SaveToExcel()
     {
+        EnsureDynamicSchema();
+        if (!string.IsNullOrEmpty(schemaError)) { EditorUtility.DisplayDialog("无法保存", schemaError, "确定"); return; }
         if (string.IsNullOrEmpty(excelPath) || !File.Exists(excelPath))
         {
             EditorUtility.DisplayDialog("错误", $"Excel 文件路径无效，请检查路径设置。\n当前路径：{excelPath}", "确定");
@@ -598,7 +599,8 @@ public class LootBootVFXtoExcel : EditorWindow
         sb.Append($"\"soundId\":{IntFieldToJson(fieldSoundId)},");
         sb.Append($"\"isHit\":{(fieldIsHit ? 1 : 0)},");
         sb.Append($"\"isShock\":{(fieldIsShock ? 1 : 0)},");
-        sb.Append($"\"shockLateTime\":{fieldShockLateTime}");
+        sb.Append($"\"shockLateTime\":{fieldShockLateTime},");
+        sb.Append("\"extraFields\":" + VFXDynamicColumns.Json(extraFields));
         sb.Append("}");
 
         // 写入临时 JSON 文件（避免命令行转义问题）
@@ -679,6 +681,7 @@ public class LootBootVFXtoExcel : EditorWindow
     /// </summary>
     internal void FillFromRowData(VFXRowData row)
     {
+        extraFields = MergeExtraFields(extraFields, row.extraFields);
         fieldId           = row.id;
         fieldRemark       = row.remark;
         fieldName         = row.name;
@@ -702,10 +705,52 @@ public class LootBootVFXtoExcel : EditorWindow
         Repaint();
     }
 
+    private static VFXExtraField[] MergeExtraFields(VFXExtraField[] schema, VFXExtraField[] values)
+    {
+        var result = VFXDynamicColumns.Clone(schema);
+        foreach (var field in result)
+        {
+            var source = VFXDynamicColumns.Find(values, field.key);
+            if (source != null) field.value = source.value;
+        }
+        return result.Length == 0 ? VFXDynamicColumns.Clone(values) : result;
+    }
+
+    private void EnsureDynamicSchema()
+    {
+        if (!File.Exists(excelPath))
+        {
+            schemaError = "Excel 文件不存在，请先选择有效表格。";
+            return;
+        }
+        long stamp = File.GetLastWriteTimeUtc(excelPath).Ticks;
+        if (schemaSource == excelPath && schemaStamp == stamp) return;
+        if (schemaSource != excelPath) extraFields = new VFXExtraField[0];
+        schemaSource = excelPath;
+        schemaStamp = stamp;
+        string path = Path.GetFullPath("Library/Locus/tmp/vfx_schema.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        try
+        {
+            var psi = BuildPsi(scriptPath, $"--schema \"{excelPath}\" \"{path}\"");
+            using (var proc = Process.Start(psi))
+            {
+                string stdout = proc.StandardOutput.ReadToEnd();
+                string stderr = proc.StandardError.ReadToEnd();
+                proc.WaitForExit();
+                if (proc.ExitCode != 0) throw new System.Exception(stdout + stderr);
+            }
+            extraFields = MergeExtraFields(VFXDynamicColumns.ReadExtras(path), extraFields);
+            schemaError = "";
+        }
+        catch (System.Exception ex) { schemaError = "表头读取失败：" + ex.Message; }
+    }
+
     /// <summary>特效配置行的数据模型，供预览窗口回填及序列化使用。</summary>
     [System.Serializable]
     internal class VFXRowData
     {
+        public VFXExtraField[] extraFields;
         public string rowIndex;
         public string id;
         public string remark;
@@ -841,20 +886,30 @@ public class LootBootVFXtoExcel : EditorWindow
             highlightId: -1, shockOnlyMode: true);
     }
 
+    private void OpenLimitCheck()
+    {
+        if (!EnsurePreviewCache())
+            return;
+
+        VFXTablePreviewWindow.Open(cachePath, excelPath, scriptPath, FillFromRowData,
+            highlightId: -1, limitOnlyMode: true);
+    }
+
     private bool EnsurePreviewCache()
     {
-        if (File.Exists(cachePath))
+        if (File.Exists(cachePath) && File.Exists(cachePath + ".schema.json") && File.Exists(excelPath)
+            && File.GetLastWriteTimeUtc(cachePath) >= File.GetLastWriteTimeUtc(excelPath))
             return true;
 
         bool doRefresh = EditorUtility.DisplayDialog(
-            "缓存不存在",
-            "尚未生成数据缓存，是否立即从 Excel 导出？",
+            "缓存需要刷新",
+            "缓存不存在、表头尚未同步或 Excel 已发生变更，是否立即重新导出？",
             "立即生成", "取消");
         if (!doRefresh)
             return false;
 
         string cacheErr = RefreshCache();
-        if (File.Exists(cachePath))
+        if (string.IsNullOrEmpty(cacheErr) && File.Exists(cachePath) && File.Exists(cachePath + ".schema.json"))
             return true;
 
         string detail = string.IsNullOrEmpty(cacheErr)
@@ -876,8 +931,9 @@ public class LootBootVFXtoExcel : EditorWindow
 
         bool hitOnlyMode = preserveFilteredMode && VFXTablePreviewWindow.IsHitOnlyWindowOpen();
         bool shockOnlyMode = preserveFilteredMode && VFXTablePreviewWindow.IsShockOnlyWindowOpen();
+        bool limitOnlyMode = preserveFilteredMode && VFXTablePreviewWindow.IsLimitOnlyWindowOpen();
         VFXTablePreviewWindow.Open(cachePath, excelPath, scriptPath, FillFromRowData,
-            highlightId, hitOnlyMode, shockOnlyMode);
+            highlightId, hitOnlyMode, shockOnlyMode, limitOnlyMode);
     }
 
     /// <summary>

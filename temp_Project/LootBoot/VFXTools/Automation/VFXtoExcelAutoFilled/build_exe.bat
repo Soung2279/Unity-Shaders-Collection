@@ -38,9 +38,9 @@ if errorlevel 1 (
     )
 )
 
-:: 打包为单文件 exe，--noconsole 禁止弹出黑色 cmd 窗口
+:: 保留标准输出供 Unity 重定向；CreateNoWindow 会避免弹出控制台。
 echo [2/3] 正在打包 vfx_excel_tool.py ...
-python -m PyInstaller --onefile --noconsole --name vfx_excel_tool vfx_excel_tool.py
+python -m PyInstaller --onefile --console --name vfx_excel_tool vfx_excel_tool.py
 if errorlevel 1 (
     echo [错误] PyInstaller 打包失败，请查看上方日志。
     pause

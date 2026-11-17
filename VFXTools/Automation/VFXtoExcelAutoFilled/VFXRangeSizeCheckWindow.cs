@@ -617,18 +617,7 @@ public class VFXRangeSizeCheckWindow : EditorWindow
             batch.Append("{");
             batch.Append($"\"rowIndex\":{IntFieldToJson(row.rowIndex)},");
             batch.Append($"\"id\":{IntFieldToJson(row.id)},");
-            batch.Append($"\"name\":\"{EscapeJson(row.name)}\",");
-            batch.Append($"\"resource\":\"{EscapeJson(row.resource)}\",");
-            batch.Append($"\"vfxType\":{IntFieldToJson(row.vfxType)},");
-            batch.Append($"\"rangeSize\":{IntFieldToJson(pendingValue)},");
-            batch.Append($"\"scaleFactor\":{IntFieldToJson(row.scaleFactor)},");
-            batch.Append($"\"attachPoint\":{IntFieldToJson(row.attachPoint)},");
-            batch.Append($"\"rotationRule\":{IntFieldToJson(row.rotationRule)},");
-            batch.Append($"\"soundId\":{IntFieldToJson(row.soundId)},");
-            batch.Append($"\"isHit\":{IntFieldToJson(row.isHit)},");
-            batch.Append($"\"isShock\":{IntFieldToJson(row.isShock)},");
-            batch.Append($"\"shockLateTime\":{NonNegativeIntFieldToJson(row.shockLateTime)},");
-            batch.Append($"\"remark\":\"{EscapeJson(row.remark)}\"");
+            batch.Append($"\"rangeSize\":{IntFieldToJson(pendingValue)}");
             batch.Append("}");
         }
         batch.Append("]");

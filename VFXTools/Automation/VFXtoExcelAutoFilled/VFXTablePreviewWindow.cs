@@ -22,6 +22,7 @@ public class VFXTablePreviewWindow : EditorWindow
     private int highlightId = -1;
     private bool hitOnlyMode;
     private bool shockOnlyMode;
+    private bool limitOnlyMode;
 
     private readonly List<LootBootVFXtoExcel.VFXRowData> allRows = new List<LootBootVFXtoExcel.VFXRowData>();
     private readonly List<LootBootVFXtoExcel.VFXRowData> filteredRows = new List<LootBootVFXtoExcel.VFXRowData>();
@@ -59,16 +60,18 @@ public class VFXTablePreviewWindow : EditorWindow
     private const float MIN_COL_WIDTH = 30f;
     private static readonly Color MODIFIED_CELL_COLOR = new Color(1f, 0.72f, 0.25f, 0.65f);
 
+    private VFXExtraField[] dynamicColumns = new VFXExtraField[0];
+    private int DataColumnCount => 13 + dynamicColumns.Length;
     private float[] colWidths = { 50f, 200f, 65f, 300f, 55f, 55f, 55f, 55f, 60f, 70f, 70f, 85f, 300f, 80f };
 
     private int resizingCol = -1;
     private float resizeStartX;
     private float resizeStartWidth;
 
-    private static readonly string[] COL_NAMES =
+    private string[] COL_NAMES =
         { "ID", "名称", "类型", "资源路径", "范围", "缩放", "挂接点", "旋转规则", "音效ID", "受击特效", "触发震屏", "震屏延时", "备注", "操作" };
 
-    private static readonly string[] COL_TOOLTIPS =
+    private string[] COL_TOOLTIPS =
     {
         "Excel 中的特效配置唯一 ID。",
         "特效配置名称。",
@@ -130,11 +133,10 @@ public class VFXTablePreviewWindow : EditorWindow
         Action<LootBootVFXtoExcel.VFXRowData> fillCallback,
         int highlightId = -1,
         bool hitOnlyMode = false,
-        bool shockOnlyMode = false)
+        bool shockOnlyMode = false,
+        bool limitOnlyMode = false)
     {
-        string title = hitOnlyMode ? "VFX 受击检查"
-            : shockOnlyMode ? "VFX 震屏检查"
-            : "VFX 全表预览";
+        const string title = "VFX 表格预览";
         var window = GetWindow<VFXTablePreviewWindow>(title);
         window.titleContent = new GUIContent(title);
         window.cachePath = cachePath;
@@ -144,12 +146,33 @@ public class VFXTablePreviewWindow : EditorWindow
         window.highlightId = highlightId;
         window.hitOnlyMode = hitOnlyMode;
         window.shockOnlyMode = shockOnlyMode;
+        window.limitOnlyMode = limitOnlyMode;
         window.searchInput = "";
         window.minSize = new Vector2(1100f, 480f);
         window.LoadCache();
         window.needScrollToHighlight = highlightId >= 0;
         window.Show();
         window.Focus();
+    }
+
+    private void ConfigureDynamicColumns()
+    {
+        dynamicColumns = VFXDynamicColumns.ReadExtras(cachePath + ".schema.json");
+        var names = new List<string>(COL_NAMES);
+        var tips = new List<string>(COL_TOOLTIPS);
+        var widths = new List<float>(colWidths);
+        // Keep the existing specialized columns and their user-adjusted widths.
+        names.RemoveRange(13, names.Count - 13);
+        tips.RemoveRange(13, tips.Count - 13);
+        widths.RemoveRange(13, widths.Count - 13);
+        foreach (var column in dynamicColumns)
+        {
+            names.Add(column.label);
+            tips.Add(VFXDynamicColumns.GetTooltip(column));
+            widths.Add(column.type == "bool" ? 110f : 150f);
+        }
+        names.Add("操作"); tips.Add("选择填回主窗口，或定位资源。"); widths.Add(80f);
+        COL_NAMES = names.ToArray(); COL_TOOLTIPS = tips.ToArray(); colWidths = widths.ToArray();
     }
 
     private void LoadCache()
@@ -175,6 +198,7 @@ public class VFXTablePreviewWindow : EditorWindow
 
         try
         {
+            ConfigureDynamicColumns();
             string json = File.ReadAllText(cachePath, Encoding.UTF8);
             var wrapper = JsonUtility.FromJson<VFXRowDataWrapper>("{\"items\":" + json + "}");
             if (wrapper?.items != null)
@@ -253,11 +277,10 @@ public class VFXTablePreviewWindow : EditorWindow
 
     private bool PassesModeFilter(LootBootVFXtoExcel.VFXRowData row)
     {
-        if (hitOnlyMode)
-            return row.isHit == "1";
-        if (shockOnlyMode)
-            return row.isShock == "1";
-        return true;
+        if (!hitOnlyMode && !shockOnlyMode && !limitOnlyMode) return true;
+        return (hitOnlyMode && row.isHit == "1")
+            || (shockOnlyMode && row.isShock == "1")
+            || (limitOnlyMode && VFXDynamicColumns.Find(row.extraFields, "IsLimitCount")?.value == "1");
     }
 
     private void InitStyles()
@@ -322,12 +345,7 @@ public class VFXTablePreviewWindow : EditorWindow
                 Repaint();
             }
 
-            string countLabel = hitOnlyMode
-                ? $"受击特效 {filteredRows.Count} / 全部 {allRows.Count} 条"
-                : shockOnlyMode
-                    ? $"震屏特效 {filteredRows.Count} / 全部 {allRows.Count} 条"
-                    : $"{filteredRows.Count} / {allRows.Count} 条";
-            GUILayout.Label(countLabel, GUILayout.Width(hitOnlyMode || shockOnlyMode ? 220f : 80f));
+            GUILayout.Label($"{filteredRows.Count} / {allRows.Count} 条", GUILayout.Width(120f));
 
             if (!string.IsNullOrEmpty(refreshStatus))
             {
@@ -380,6 +398,7 @@ public class VFXTablePreviewWindow : EditorWindow
             }
         }
 
+        DrawFilterToolbar();
         DrawHeader();
 
         if (needScrollToHighlight && Event.current.type == EventType.Repaint)
@@ -406,7 +425,7 @@ public class VFXTablePreviewWindow : EditorWindow
         }
         else if (filteredRows.Count == 0)
         {
-            EditorGUILayout.HelpBox("没有与当前搜索条件匹配的记录。", MessageType.Info);
+            EditorGUILayout.HelpBox("没有与当前筛选或搜索条件匹配的记录。", MessageType.Info);
         }
         else
         {
@@ -416,7 +435,7 @@ public class VFXTablePreviewWindow : EditorWindow
             Rect contentRect = GUILayoutUtility.GetRect(
                 totalTableWidth, totalTableWidth, totalRowsHeight, totalRowsHeight);
 
-            float viewportH = Mathf.Max(100f, position.height - 22f - ROW_HEIGHT);
+            float viewportH = Mathf.Max(100f, position.height - 44f - ROW_HEIGHT);
             int firstVisible = Mathf.Max(0, Mathf.FloorToInt(scrollPos.y / ROW_HEIGHT));
             int lastVisible = Mathf.Min(rowCount - 1,
                 firstVisible + Mathf.CeilToInt(viewportH / ROW_HEIGHT) + 2);
@@ -432,6 +451,51 @@ public class VFXTablePreviewWindow : EditorWindow
         GUILayout.EndScrollView();
     }
 
+    private System.Collections.Generic.IEnumerable<int> GetDisplayColumns()
+    {
+        bool filtering = hitOnlyMode || shockOnlyMode || limitOnlyMode;
+        for (int col = 0; col < DataColumnCount; col++)
+            if (IsColumnVisible(col) && (!filtering || col != 12)) yield return col;
+        if (filtering) yield return 12;
+        yield return DataColumnCount;
+    }
+
+    private bool IsColumnVisible(int col)
+    {
+        if (!hitOnlyMode && !shockOnlyMode && !limitOnlyMode) return true;
+        if (col < 4 || col == 12 || col == DataColumnCount) return true;
+        if (col == 9) return hitOnlyMode;
+        if (col == 11) return shockOnlyMode;
+        return limitOnlyMode && col >= 13 && col < DataColumnCount
+            && dynamicColumns[col - 13].key == "IsLimitCount";
+    }
+
+    private void DrawFilterToolbar()
+    {
+        bool hit, shock, limit, clear;
+        using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+        {
+            GUILayout.Label("只显示", GUILayout.Width(44f));
+            hit = GUILayout.Toggle(hitOnlyMode, "受击特效", GUILayout.Width(90f));
+            shock = GUILayout.Toggle(shockOnlyMode, "震屏特效", GUILayout.Width(90f));
+            limit = GUILayout.Toggle(limitOnlyMode, "数量受限", GUILayout.Width(90f));
+            GUILayout.Label("多选显示满足任一项的配置", EditorStyles.miniLabel);
+            GUILayout.FlexibleSpace();
+            clear = GUILayout.Button("显示全部", EditorStyles.toolbarButton, GUILayout.Width(70f));
+        }
+        if (clear) hit = shock = limit = false;
+        if (hit == hitOnlyMode && shock == shockOnlyMode && limit == limitOnlyMode) return;
+        CommitCurrentTextEdit();
+        string selectedKey = GetSelectedRowKey();
+        ClearActiveNameSelection(false);
+        hitOnlyMode = hit; shockOnlyMode = shock; limitOnlyMode = limit;
+        ApplyFilter(selectedKey);
+        scrollPos = Vector2.zero;
+        needScrollToHighlight = false;
+        Repaint();
+        GUIUtility.ExitGUI();
+    }
+
     private void DrawHeader()
     {
         Rect rect = EditorGUILayout.GetControlRect(GUILayout.Height(ROW_HEIGHT));
@@ -440,7 +504,7 @@ public class VFXTablePreviewWindow : EditorWindow
             : new Color(0.68f, 0.68f, 0.68f));
 
         float x = rect.x - scrollPos.x;
-        for (int c = 0; c < COL_NAMES.Length; c++)
+        foreach (int c in GetDisplayColumns())
         {
             Rect headerRect = new Rect(x, rect.y, colWidths[c], ROW_HEIGHT);
             EditorGUI.LabelField(headerRect, new GUIContent(COL_NAMES[c], COL_TOOLTIPS[c]), headerStyle);
@@ -461,7 +525,7 @@ public class VFXTablePreviewWindow : EditorWindow
     {
         float total = 0f;
         for (int i = 0; i < colWidths.Length; i++)
-            total += colWidths[i];
+            if (IsColumnVisible(i)) total += colWidths[i];
         return total;
     }
 
@@ -483,9 +547,9 @@ public class VFXTablePreviewWindow : EditorWindow
             HandlePreviewRowClick(row, filteredIndex, rowRect);
 
         float x = rowRect.x;
-        for (int col = 0; col <= 12; col++)
-            DrawCell(row, filteredIndex, col, ref x, rowRect.y);
-        DrawOperationCell(row, filteredIndex, new Rect(x, rowRect.y, colWidths[13], ROW_HEIGHT));
+        foreach (int col in GetDisplayColumns())
+            if (col < DataColumnCount) DrawCell(row, filteredIndex, col, ref x, rowRect.y);
+        DrawOperationCell(row, filteredIndex, new Rect(x, rowRect.y, colWidths[DataColumnCount], ROW_HEIGHT));
     }
 
     private void DrawCell(LootBootVFXtoExcel.VFXRowData row, int filteredIndex, int col, ref float x, float y)
@@ -502,6 +566,13 @@ public class VFXTablePreviewWindow : EditorWindow
             return;
         }
 
+        if (col >= 13)
+        {
+            string value = GetCellValue(row, col);
+            if (dynamicColumns[col - 13].type == "bool") DrawColoredCell(rect, value, IS_HIT_LABELS, IS_HIT_COLORS);
+            else DrawTextCell(rect, value);
+            return;
+        }
         switch (col)
         {
             case 0:
@@ -585,7 +656,7 @@ public class VFXTablePreviewWindow : EditorWindow
     {
         float opColStartX = rowRect.x;
         for (int ci = 0; ci < colWidths.Length - 1; ci++)
-            opColStartX += colWidths[ci];
+            if (IsColumnVisible(ci)) opColStartX += colWidths[ci];
         var nameColRect = new Rect(rowRect.x + colWidths[0], rowRect.y, colWidths[1], ROW_HEIGHT);
         if (Event.current.type == EventType.MouseDown && Event.current.button == 0
             && new Rect(rowRect.x, rowRect.y, opColStartX - rowRect.x, ROW_HEIGHT).Contains(Event.current.mousePosition)
@@ -788,7 +859,7 @@ public class VFXTablePreviewWindow : EditorWindow
         if (selectedRowIndex < 0 || selectedRowIndex >= filteredRows.Count)
             return;
 
-        float viewportH = Mathf.Max(100f, position.height - 22f - ROW_HEIGHT);
+        float viewportH = Mathf.Max(100f, position.height - 44f - ROW_HEIGHT);
         float top = selectedRowIndex * ROW_HEIGHT;
         float bottom = top + ROW_HEIGHT;
         if (scrollPos.y > top)
@@ -1013,7 +1084,8 @@ public class VFXTablePreviewWindow : EditorWindow
         sb.Append($"\"soundId\":{IntFieldToJson(row.soundId)},");
         sb.Append($"\"isHit\":{IntFieldToJson(row.isHit)},");
         sb.Append($"\"isShock\":{IntFieldToJson(row.isShock)},");
-        sb.Append($"\"shockLateTime\":{NonNegativeIntFieldToJson(row.shockLateTime)}");
+        sb.Append($"\"shockLateTime\":{NonNegativeIntFieldToJson(row.shockLateTime)},");
+        sb.Append("\"extraFields\":" + VFXDynamicColumns.Json(row.extraFields));
         sb.Append("}");
         return sb.ToString();
     }
@@ -1072,6 +1144,8 @@ public class VFXTablePreviewWindow : EditorWindow
         sb.AppendLine($"受击特效: {(row.isHit == "1" ? "是" : "否")} ({row.isHit})");
         sb.AppendLine($"触发震屏: {(row.isShock == "1" ? "是" : "否")} ({row.isShock})");
         sb.AppendLine($"震屏延时: {row.shockLateTime} × 0.01 秒");
+        if (row.extraFields != null) foreach (var field in row.extraFields)
+            sb.AppendLine($"{field.label} ({field.key}): {field.value}");
         if (!string.IsNullOrEmpty(row.remark))
             sb.AppendLine($"备注: {row.remark}");
 
@@ -1305,6 +1379,12 @@ public class VFXTablePreviewWindow : EditorWindow
         return wins != null && wins.Length > 0 && wins[0].hitOnlyMode;
     }
 
+    internal static bool IsLimitOnlyWindowOpen()
+    {
+        var wins = Resources.FindObjectsOfTypeAll<VFXTablePreviewWindow>();
+        return wins != null && wins.Length > 0 && wins[0].limitOnlyMode;
+    }
+
     internal static bool IsShockOnlyWindowOpen()
     {
         var wins = Resources.FindObjectsOfTypeAll<VFXTablePreviewWindow>();
@@ -1417,6 +1497,7 @@ public class VFXTablePreviewWindow : EditorWindow
     {
         return new LootBootVFXtoExcel.VFXRowData
         {
+            extraFields = VFXDynamicColumns.Clone(row.extraFields),
             rowIndex = row.rowIndex,
             id = row.id,
             remark = row.remark,
@@ -1434,8 +1515,9 @@ public class VFXTablePreviewWindow : EditorWindow
         };
     }
 
-    private static string GetCellValue(LootBootVFXtoExcel.VFXRowData row, int col)
+    private string GetCellValue(LootBootVFXtoExcel.VFXRowData row, int col)
     {
+        if (col >= 13) return VFXDynamicColumns.Find(row.extraFields, dynamicColumns[col - 13].key)?.value ?? "";
         switch (col)
         {
             case 0: return row.id;
@@ -1455,8 +1537,21 @@ public class VFXTablePreviewWindow : EditorWindow
         }
     }
 
-    private static void SetCellValue(LootBootVFXtoExcel.VFXRowData row, int col, string value)
+    private void SetCellValue(LootBootVFXtoExcel.VFXRowData row, int col, string value)
     {
+        if (col >= 13)
+        {
+            var field = VFXDynamicColumns.Find(row.extraFields, dynamicColumns[col - 13].key);
+            if (field == null)
+            {
+                var fields = new List<VFXExtraField>(row.extraFields ?? new VFXExtraField[0]);
+                field = VFXDynamicColumns.Clone(new[] { dynamicColumns[col - 13] })[0];
+                fields.Add(field);
+                row.extraFields = fields.ToArray();
+            }
+            field.value = value;
+            return;
+        }
         switch (col)
         {
             case 0: row.id = value; break;
@@ -1492,7 +1587,7 @@ public class VFXTablePreviewWindow : EditorWindow
 
     private bool IsRowModified(string rowIndex)
     {
-        for (int col = 0; col <= 12; col++)
+        for (int col = 0; col < DataColumnCount; col++)
         {
             if (IsCellModified(rowIndex, col))
                 return true;
@@ -1548,8 +1643,9 @@ public class VFXTablePreviewWindow : EditorWindow
         return Mathf.Abs(a.x - b.x) < 0.01f && Mathf.Abs(a.y - b.y) < 0.01f;
     }
 
-    private static bool IsEnumColumn(int col)
+    private bool IsEnumColumn(int col)
     {
+        if (col >= 13) return dynamicColumns[col - 13].type == "bool";
         return col == 2 || col == 6 || col == 7 || col == 9 || col == 10;
     }
 
